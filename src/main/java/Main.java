@@ -14,7 +14,8 @@ public class Main
 
     private void run()
     {
-        while (true)
+        boolean isRunning = true;
+        while (isRunning)
         {
             startMenu();
             String userInput = scanner.nextLine();
@@ -27,18 +28,26 @@ public class Main
 
                 case 2:
                     addEmail();
+                    break;
 
-                case 3:
+                case 5:
+                    showCustomersById();
+                    break;
 
+                case 6:
+                    listAllCustomers();
+                    break;
+
+                case 0:
+                    isRunning = false;
+                    break;
             }
-
-
-            break;
         }
     }
 
     private void startMenu()
     {
+        System.out.println("-----------------------------");
         System.out.println("Main menu");
         System.out.println("1: Add customer");
         System.out.println("2: Add email to customer");
@@ -60,9 +69,15 @@ public class Main
            System.out.print("Enter customer ID: ");
            String customerId = scanner.nextLine().trim();
 
-           if (findCustomer(customerId) != null)
+           if (!findCustomer(customerId))
            {
+               System.out.println("ID set");
                customerDatabase.put(customerId, new Customer(customerId, customerName));
+               break;
+           }
+           else
+           {
+               System.out.println("ID already in use");
            }
        }
     }
@@ -70,24 +85,23 @@ public class Main
     private void addEmail()
     {
         while (true)
-        {Customer selectedCustomer = customerDatabase.get(customerId);
+        {
             System.out.print("Enter customer ID: ");
             String customerId = scanner.nextLine().trim();
 
-            if (customerDatabase.containsKey(customerId))
+            if (findCustomer(customerId))
             {
-
-
-                System.out.println("Customer found");
                 System.out.print("Enter customer E-mail: ");
                 String customerEmail = scanner.nextLine().trim();
 
-                customerDatabase.put(customerId, selectedCustomer);
-                return;
+                Customer selectedCustomer = customerDatabase.get(customerId);
+                selectedCustomer.addEmail(customerEmail);
+                break;
             }
             else
             {
-                System.out.println("ID not found, please try another ID :)");
+                System.out.println("Customer not found");
+                break;
             }
         }
     }
@@ -117,17 +131,36 @@ public class Main
         }
     }
 
-    private Customer findCustomer(String customerId)
+    private void addNotes()
+    {
+
+    }
+
+    private void showCustomersById()
+    {
+        System.out.print("Enter customer ID: ");
+        String customerID = scanner.nextLine();
+        Customer selecterCustomer = customerDatabase.get(customerID);
+        System.out.println(selecterCustomer.printAllInfo());
+    }
+
+    private void listAllCustomers()
+    {
+        for (Customer c : customerDatabase.values())
+        {
+            System.out.println(c.toString());
+        }
+    }
+
+    private boolean findCustomer(String customerId)
     {
         if (customerDatabase.containsKey(customerId))
         {
-            System.out.println("Customer found");
-            return customerDatabase.get(customerId);
+            return true;
         }
         else
         {
-            System.out.println("ID not found");
-            return null;
+            return false;
         }
     }
 }

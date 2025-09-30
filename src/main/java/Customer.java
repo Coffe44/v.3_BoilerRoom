@@ -1,11 +1,10 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Customer
 {
     private final String ID;
     private String name;
-    private String e_mail;
+    private final Set<String> e_mails = new LinkedHashSet<String>();
     private tags customerTags;
     private List<String> notes = new ArrayList<>();
 
@@ -15,11 +14,10 @@ public class Customer
         this.name = name;
     }
 
-    public Customer(String ID, String name, String e_mail, tags customerTags, List<String> notes)
+    public Customer(String ID, String name, tags customerTags, List<String> notes)
     {
         this.ID = ID;
         this.name = name;
-        this.e_mail = e_mail;
         this.customerTags = customerTags;
         this.notes = notes;
     }
@@ -28,14 +26,22 @@ public class Customer
         return name;
     }
 
-    @Override
-    public String toString() {
+    public String printAllInfo() {
         return "Customer{" +
                 "ID='" + ID + '\'' +
                 ", name='" + name + '\'' +
-                ", e_mail='" + e_mail + '\'' +
+                ", e_mail='" + e_mails + '\'' +
                 ", customerTags=" + customerTags +
                 ", notes=" + notes +
+                '}';
+    }
+
+
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "name='" + name + '\'' +
+                ", ID='" + ID + '\'' +
                 '}';
     }
 
@@ -48,12 +54,8 @@ public class Customer
         this.name = name;
     }
 
-    public String getE_mail() {
-        return e_mail;
-    }
-
-    public void setE_mail(String e_mail) {
-        this.e_mail = e_mail;
+    public void addEmail(String adress) {
+        e_mails.add(adress);
     }
 
     public tags getCustomerTags() {
